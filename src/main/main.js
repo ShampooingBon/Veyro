@@ -4,7 +4,7 @@ const path = require('path');
 let win;
 let accountToken = '';
 const send = (command, value) => win?.webContents.send('command', command, value);
-const isWeb = (url) => /^https?:\\/\\//i.test(url);
+const isWeb = (url) => /^https?:\/\//i.test(url);
 
 function apiBaseUrl() {
   const configured = String(process.env.VEYRO_API_URL || 'http://127.0.0.1:8080').trim();
