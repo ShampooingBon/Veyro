@@ -146,6 +146,56 @@ $('address-form').onsubmit = (e) => {
 $('search-form').onsubmit = (e) => { e.preventDefault(); runSearch($('search').value); };
 $('home-form').onsubmit = (e) => { e.preventDefault(); runSearch($('home-search').value); };
 
+$('account-button').onclick = () => {
+  $('account-message').textContent = '';
+  $('account-dialog').showModal();
+};
+$('account-close').onclick = () => $('account-dialog').close();
+let accountMode = 'login';
+$('account-switch').onclick = () => {
+  accountMode = accountMode === 'login' ? 'register' : 'login';
+  $('username-label').hidden = accountMode !== 'register';
+  $('account-username').hidden = accountMode !== 'register';
+  $('account-username').required = accountMode === 'register';
+  $('account-password').autocomplete = accountMode === 'register' ? 'new-password' : 'current-password';
+  $('account-title').textContent = accountMode === 'register' ? 'Créer un compte VEYRO' : 'Connexion à VEYRO Account';
+  $('account-submit').textContent = accountMode === 'register' ? 'Créer mon compte' : 'Se connecter';
+  $('account-switch').textContent = accountMode === 'register' ? 'J’ai déjà un compte' : 'Créer un compte';
+  $('account-message').textContent = '';
+};
+$('account-form').onsubmit = async (event) => {
+  event.preventDefault();
+  $('account-submit').disabled = true;
+  $('account-message').textContent = 'Communication avec VEYRO Account…';
+  const details = {
+    email: $('account-email').value,
+    username: $('account-username').value,
+    password: $('account-password').value
+  };
+  try {
+    if (accountMode === 'register') {
+      const result = await window.veyro.account.register(details);
+      $('account-message').textContent = 'Compte créé. Code de récupération à conserver : ' + result.recoveryCode + '. Connecte-toi ensuite avec ton adresse e-mail et ton mot de passe.';
+      accountMode = 'login';
+      $('username-label').hidden = true;
+      $('account-username').hidden = true;
+      $('account-username').required = false;
+      $('account-title').textContent = 'Connexion à VEYRO Account';
+      $('account-submit').textContent = 'Se connecter';
+      $('account-switch').textContent = 'Créer un compte';
+      $('account-password').value = '';
+    } else {
+      const result = await window.veyro.account.login(details);
+      $('account-message').textContent = 'Connecté à VEYRO avec le compte ' + (result.user?.username || result.user?.email || '') + '.';
+      $('account-button').textContent = 'Mon compte';
+    }
+  } catch (error) {
+    $('account-message').textContent = error.message;
+  } finally {
+    $('account-submit').disabled = false;
+  }
+};
+
 $('new').onclick = () => openTab();
 $('back').onclick = back;
 $('forward').onclick = forward;
