@@ -1,0 +1,13 @@
+.account-shell .eyebrow{margin-top:70px}
+.account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.account-card{padding:22px;border:1px solid #e1e5f0;border-radius:18px;background:#fff;box-shadow:0 10px 28px #24356b0a}
+.account-card h2{margin:0 0 18px;font-size:19px}
+.stack{display:grid;gap:14px}
+.stack label{display:grid;gap:6px;color:#59657d;font-size:13px;font-weight:650}
+.stack input{width:100%;border:1px solid #e0e5ef;border-radius:10px;padding:11px 12px;font-size:15px}
+.stack button{min-height:44px}
+.secondary{margin-top:12px;background:#e8ebf5;color:#26365f;min-height:42px}
+#account-status{margin:20px 2px;color:#31509b}
+#account-status[data-error="true"]{color:#b42336}
+#recovery-output{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;border-radius:12px;background:#fff4d8;color:#654600;border:1px solid #f1d48a;font:600 14px/1.5 ui-monospace,monospace}
+@media(max-width:620px){.account-grid{grid-template-columns:1fr}.account-shell .eyebrow{margin-top:56px}}
