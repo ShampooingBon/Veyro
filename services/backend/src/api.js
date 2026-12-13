@@ -80,9 +80,14 @@ app.post('/submit', async (req, res, next) => {
 });
 
 app.use((error, _req, res, _next) => {
-  const status = /invalide|incorrect|doit contenir|trop court|refusée|refusés|obligatoire|Protocole/.test(error.message) ? 400 : 500;
-  if (status === 500) console.error('[VEYRO API]', error);
-  res.status(status).json({ error: status === 500 ? 'Erreur interne du serveur.' : error.message });
+  let status = Number(error.status) || 0;
+  if (!status && error.code === '23505') status = 409;
+  if (!status && /invalide|incorrect|doit contenir|trop court|refusée|refusés|obligatoire|Protocole/.test(error.message || '')) status = 400;
+  if (!status) status = 500;
+  if (status >= 500) console.error('[VEYRO API]', error.message);
+  const message = status >= 500 ? 'Erreur interne du serveur.' :
+    status === 409 ? 'Cette adresse e-mail est déjà utilisée.' : error.message;
+  res.status(status).json({ error: message });
 });
 
 const port = Number(process.env.PORT || 8080);
