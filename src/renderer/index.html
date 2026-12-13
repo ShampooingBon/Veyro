@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: http:">
+  <title>VEYRO Gold</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div id="tabbar"><div id="tabs"></div><button id="new" title="Nouvel onglet">+</button></div>
+    <div id="toolbar">
+      <button id="back" title="Précédent">←</button>
+      <button id="forward" title="Suivant">→</button>
+      <button id="reload" title="Actualiser">⟳</button>
+      <form id="address-form"><input id="address" placeholder="Saisir une adresse (ex. example.com)" spellcheck="false" aria-label="Adresse"></form>
+      <form id="search-form"><input id="search" placeholder="Rechercher" aria-label="Recherche"></form>
+    </div>
+    <p id="message" role="alert" hidden></p>
+  </header>
+  <main id="pages">
+    <section id="home">
+      <img src="../../assets/veyro-logo.jpeg" alt="VEYRO">
+      <form id="home-form"><input id="home-search" placeholder="Rechercher sur le Web" aria-label="Recherche"><button>Rechercher</button></form>
+    </section>
+  </main>
+  <script src="../shared/url.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

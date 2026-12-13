@@ -1,0 +1,30 @@
+:root { --ink:#0c1018; --violet:#7a18d0; --pink:#ec1c7d; --cyan:#00a9d6; --mist:#f3f1f8; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html, body { height:100%; margin:0; }
+body { display:flex; flex-direction:column; font:14px system-ui,sans-serif; color:var(--ink); background:#fff; }
+button, input { font:inherit; color:inherit; }
+button { border:0; background:none; border-radius:8px; cursor:pointer; min-width:32px; height:32px; }
+button:hover:enabled { background:#e4ddf2; }
+button:disabled { opacity:.3; cursor:default; }
+:focus-visible { outline:2px solid var(--violet); outline-offset:1px; }
+#tabbar { display:flex; gap:4px; padding:6px 8px 0; background:var(--mist); }
+#tabs { display:flex; gap:2px; min-width:0; }
+.tab { display:flex; align-items:center; width:200px; min-width:0; border-radius:10px 10px 0 0; }
+.tab.active { background:#fff; box-shadow:inset 0 3px var(--pink); }
+.tab .title { flex:1; min-width:0; text-align:left; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; padding:0 10px; }
+#toolbar { display:flex; gap:6px; padding:8px; border-bottom:1px solid #e6e2ef; }
+#address-form { flex:2; } #search-form { flex:1; }
+input { width:100%; height:32px; padding:0 14px; border:1px solid transparent; border-radius:16px; background:var(--mist); }
+input:focus { background:#fff; border-color:var(--violet); outline:none; }
+#message { margin:0; padding:6px 14px; background:#ffe8f2; }
+#pages { flex:1; position:relative; min-height:0; }
+#home, webview { position:absolute; inset:0; width:100%; height:100%; }
+.off { visibility:hidden; }
+#home { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:24px; }
+/* Le fichier du logo n'est pas modifié : seules ses marges blanches sont masquées à l'écran */
+#home img { width:min(600px,90%); aspect-ratio:3; object-fit:cover; }
+#home-form { display:flex; gap:8px; width:min(560px,100%); }
+#home-form input { height:48px; border-radius:24px; }
+#home-form button { height:48px; padding:0 22px; border-radius:24px; color:#fff; background:var(--violet); }
+#home-form button:hover { background:var(--pink); }
