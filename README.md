@@ -38,7 +38,7 @@ Remplacer l’adresse d’exemple par l’URL réelle du serveur VEYRO. Ne pas u
 
 Onglets (+ et ×), barre d’adresse, barre de recherche VEYRO, précédent, suivant, actualiser, page d’accueil et affichage des résultats fournis par VEYRO Search.
 
-Les appels Account (inscription, connexion, consultation du compte et déconnexion) sont exposés par le preload sécurisé pour l’intégration de l’interface de compte. L’interface de gestion du compte dans Gold reste à finaliser.
+Le panneau Compte de Gold permet déjà de créer un compte VEYRO et de se connecter. Les appels Account passent par le preload sécurisé et le processus principal Electron ; le jeton reste en mémoire pendant l’exécution de l’application.
 
 ## Limites actuelles
 
