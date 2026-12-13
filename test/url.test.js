@@ -8,7 +8,7 @@ test('barre d’adresse', () => {
   assert.strictEqual(toAddress('des chats'), null);
   assert.strictEqual(toAddress('file:///etc/passwd'), null);
 });
-test('barre de recherche', () => {
-  assert.ok(toSearch('example.com').endsWith('?q=example.com'));
+test('requête envoyée à VEYRO Search sans moteur externe', () => {
+  assert.strictEqual(toSearch('  chats et chiens  '), 'chats et chiens');
   assert.strictEqual(toSearch('  '), null);
 });
