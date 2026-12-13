@@ -1,0 +1,9 @@
+{
+  "name": "veyro",
+  "version": "0.1.0",
+  "description": "VEYRO Gold, le navigateur de l'écosystème VEYRO",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": { "start": "electron .", "test": "node --test" },
+  "devDependencies": { "electron": "45.7.0" }
+}
