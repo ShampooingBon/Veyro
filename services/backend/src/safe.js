@@ -23,7 +23,9 @@ function isPrivate(address) {
     // Only globally routable unicast space is accepted. This excludes ULA,
     // link-local, multicast, documentation and transition ranges.
     if (!value.startsWith('2') && !value.startsWith('3')) return true;
-    if (value.startsWith('2001:db8:') || value.startsWith('2001:10:')) return true;
+    if (value.startsWith('2001:db8:') || value.startsWith('2001:0:') ||
+        value.startsWith('2001:10:') || value.startsWith('2001:20:') ||
+        value.startsWith('2002:')) return true;
     return false;
   }
   return true;
