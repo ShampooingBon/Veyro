@@ -34,3 +34,15 @@ input:focus { background:#fff; border-color:var(--violet); outline:none; }
 .search-result a { color:#5120a0; font-size:16px; font-weight:600; }
 .search-result p { margin:5px 0 0; }
 .search-result .result-url { color:#16804a; font-size:12px; }
+
+#account-button { padding:0 12px; border:1px solid #e6e2ef; white-space:nowrap; }
+#account-dialog { width:min(440px,calc(100% - 32px)); border:1px solid #e6e2ef; border-radius:16px; padding:24px; box-shadow:0 18px 60px #17102a33; }
+#account-dialog::backdrop { background:#15102088; }
+#account-form { display:flex; flex-direction:column; gap:10px; }
+#account-form h2 { margin:0 0 8px; }
+#account-form label { font-weight:600; }
+#account-form input { height:40px; }
+#account-message { overflow-wrap:anywhere; color:#4b286d; }
+.account-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.account-actions button { padding:0 12px; border:1px solid #e6e2ef; }
+#account-submit { color:#fff; background:var(--violet); }
