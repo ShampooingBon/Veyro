@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VEYRO Search</title>
+  <link rel="stylesheet" href="/search.css">
+</head>
+<body>
+  <header><a class="brand" href="/">VEYRO</a><nav><a href="/account.html">Compte</a><a id="oramail" hidden>Oramail</a></nav></header>
+  <main>
+    <h1>Rechercher avec VEYRO</h1>
+    <form id="search-form"><input id="q" name="q" type="search" placeholder="Rechercher sur le Web" autocomplete="off"><button>Rechercher</button></form>
+    <p id="status" role="status">Le moteur VEYRO Search est en préparation.</p>
+    <ol id="results"></ol><nav id="pages" aria-label="Pagination"></nav>
+    <section class="submit"><h2>Proposer un site</h2><form id="submit-form"><input id="site" type="url" placeholder="https://exemple.com" required><button>Ajouter</button></form><p id="submitted" role="status"></p></section>
+  </main>
+  <script src="/search.js" defer></script>
+</body>
+</html>
