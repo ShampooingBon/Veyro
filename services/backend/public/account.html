@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>VEYRO Account</title>
+  <link rel="stylesheet" href="/search.css">
+  <link rel="stylesheet" href="/account.css">
+</head>
+<body>
+  <main class="shell account-shell">
+    <a class="brand" href="/"><span class="mark">V</span><span>VEYRO</span></a>
+    <p class="eyebrow">VOTRE ESPACE VEYRO</p>
+    <h1>VEYRO <span>Account</span></h1>
+    <p class="intro">Créez votre compte ou connectez-vous.</p>
+    <div class="account-grid">
+      <section class="account-card">
+        <h2>Créer un compte</h2>
+        <form id="register-form" class="stack">
+          <label>Adresse e-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+          <label>Nom d’utilisateur<input name="username" autocomplete="username" required minlength="2" maxlength="40"></label>
+          <label>Mot de passe<input name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="200"></label>
+          <button type="submit">Créer mon compte</button>
+        </form>
+      </section>
+      <section class="account-card">
+        <h2>Connexion</h2>
+        <form id="login-form" class="stack">
+          <label>Adresse e-mail<input name="email" type="email" autocomplete="username" required></label>
+          <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
+          <button type="submit">Se connecter</button>
+        </form>
+      </section>
+      <section class="account-card">
+        <h2>Récupérer mon compte</h2>
+        <form id="recover-form" class="stack">
+          <label>Adresse e-mail<input name="email" type="email" required></label>
+          <label>Code de récupération<input name="recoveryCode" autocomplete="off" required></label>
+          <label>Nouveau mot de passe<input name="newPassword" type="password" autocomplete="new-password" required minlength="10"></label>
+          <button type="submit">Réinitialiser</button>
+        </form>
+      </section>
+      <section class="account-card" id="session-card" hidden>
+        <h2>Mon compte</h2>
+        <p id="identity"></p>
+        <form id="password-form" class="stack">
+          <label>Mot de passe actuel<input name="currentPassword" type="password" required></label>
+          <label>Nouveau mot de passe<input name="newPassword" type="password" required minlength="10"></label>
+          <button type="submit">Changer le mot de passe</button>
+        </form>
+        <button id="logout" class="secondary" type="button">Se déconnecter</button>
+      </section>
+    </div>
+    <p id="account-status" role="status" aria-live="polite"></p>
+    <pre id="recovery-output" hidden></pre>
+    <footer><span>VEYRO Account · Version expérimentale</span><a href="/">Retour à VEYRO Search</a></footer>
+  </main>
+  <script src="/account.js" defer></script>
+</body>
+</html>

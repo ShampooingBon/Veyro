@@ -1,0 +1,24 @@
+name: VEYRO Gold
+on:
+  push:
+    branches: [main, feature/veyro-backend-foundation]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  gold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installer les dépendances Electron
+        run: npm install
+      - name: Vérifier la syntaxe du processus principal
+        run: node --check src/main/main.js
+      - name: Vérifier la syntaxe du preload
+        run: node --check src/main/preload.js
+      - name: Vérifier la syntaxe du renderer
+        run: node --check src/renderer/renderer.js

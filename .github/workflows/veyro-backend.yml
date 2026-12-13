@@ -1,0 +1,55 @@
+name: VEYRO Backend
+on:
+  push:
+    branches: [main, feature/veyro-backend-foundation]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: veyro_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d veyro_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:test@localhost:5432/veyro_test
+      PORT: 8080
+      NODE_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installer les dépendances
+        working-directory: services/backend
+        run: npm install
+      - name: Appliquer les migrations
+        working-directory: services/backend
+        run: npm run migrate
+      - name: Tests unitaires et PostgreSQL
+        working-directory: services/backend
+        run: npm test
+      - name: Vérifier l'API
+        working-directory: services/backend
+        run: |
+          node src/api.js > api.log 2>&1 &
+          API_PID=$!
+          trap 'kill "$API_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/health; then exit 0; fi
+            sleep 1
+          done
+          cat api.log
+          exit 1
