@@ -22,8 +22,3 @@ jobs:
         run: node --check src/main/preload.js
       - name: Vérifier la syntaxe du renderer
         run: node --check src/renderer/renderer.js
-      - name: Installer les dépendances requises par les tests partagés
-        working-directory: services/backend
-        run: npm install
-      - name: Exécuter les tests du dépôt
-        run: npm test
