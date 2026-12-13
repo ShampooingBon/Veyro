@@ -7,7 +7,14 @@ function openTab(url) {
   const tab = { home: true, view: null, ready: false, title: 'Nouvel onglet', url: '', loading: false, error: '' };
   tabs.push(tab);
   active = tab;
-  if (url) go(url); else { $('home-search').value = ''; render(); $('address').focus(); }
+  if (url) go(url); else {
+    $('home-search').value = '';
+    $('search').value = '';
+    $('results').hidden = true;
+    $('home').classList.remove('has-results');
+    render();
+    $('address').focus();
+  }
 }
 
 function closeTab(tab) {
@@ -47,14 +54,16 @@ function go(url) {
 }
 
 async function runSearch(rawQuery) {
-  const query = String(rawQuery || '').trim();
+  const query = veyroUrl.toSearch(rawQuery);
   if (!query) return;
   const requestId = ++searchRequest;
   $('home-search').value = query;
+  $('search').value = query;
   $('results').hidden = false;
-  $('results-title').textContent = 'Recherche : ' + query;
+  $('home').classList.add('has-results');
+  $('results-title').textContent = 'Résultats VEYRO Search : ' + query;
   $('results-list').replaceChildren();
-  $('results-status').textContent = 'Recherche dans l’index VEYRO…';
+  $('results-status').textContent = 'Recherche dans VEYRO Index…';
   $('home').classList.remove('off');
   if (active.view) active.view.classList.add('off');
   active.home = true;
@@ -136,11 +145,12 @@ function render() {
 
 $('address-form').onsubmit = (e) => {
   e.preventDefault();
-  const url = veyroUrl.toAddress($('address').value);
+  const input = $('address').value;
+  const url = veyroUrl.toAddress(input);
   if (url) go(url);
-  else if ($('address').value.trim()) {
-    $('message').textContent = 'Adresse non valide. Pour chercher des mots, utilisez la barre de recherche.';
-    $('message').hidden = false;
+  else {
+    const query = veyroUrl.toSearch(input);
+    if (query) runSearch(query);
   }
 };
 $('search-form').onsubmit = (e) => { e.preventDefault(); runSearch($('search').value); };
