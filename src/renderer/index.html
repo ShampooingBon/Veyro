@@ -15,6 +15,7 @@
       <button id="reload" title="Actualiser">⟳</button>
       <form id="address-form"><input id="address" placeholder="Saisir une adresse (ex. example.com)" spellcheck="false" aria-label="Adresse"></form>
       <form id="search-form"><input id="search" placeholder="Rechercher avec VEYRO" aria-label="Recherche"></form>
+      <button id="account-button" type="button">Compte</button>
     </div>
     <p id="message" role="alert" hidden></p>
   </header>
@@ -29,6 +30,23 @@
       </section>
     </section>
   </main>
+  <dialog id="account-dialog">
+    <form id="account-form">
+      <h2 id="account-title">Connexion à VEYRO Account</h2>
+      <label for="account-email">Adresse e-mail</label>
+      <input id="account-email" type="email" autocomplete="email" required>
+      <label for="account-username" id="username-label" hidden>Nom d’utilisateur</label>
+      <input id="account-username" type="text" autocomplete="username" minlength="2" maxlength="40" hidden>
+      <label for="account-password">Mot de passe</label>
+      <input id="account-password" type="password" autocomplete="current-password" minlength="10" required>
+      <p id="account-message" role="status"></p>
+      <div class="account-actions">
+        <button id="account-submit" type="submit">Se connecter</button>
+        <button id="account-switch" type="button">Créer un compte</button>
+        <button id="account-close" type="button">Fermer</button>
+      </div>
+    </form>
+  </dialog>
   <script src="../shared/url.js"></script>
   <script src="renderer.js"></script>
 </body>
